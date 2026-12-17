@@ -5,11 +5,7 @@ type Track = {
 };
 
 const tracks: Track[] = [
-  {
-    title: "309",
-    artist: "Álvaro Díaz",
-    src: new URL("./music/309(MP3_160K).mp3", import.meta.url).href,
-  },
+  
   {
     title: "Reina Pepiada",
     artist: "Álvaro Díaz",
@@ -25,6 +21,11 @@ const tracks: Track[] = [
     artist: "NSQK",
     src: new URL("./music/nsqk - NADIE MÁS_ (Visualizer)(MP3_160K).mp3", import.meta.url).href,
   },
+   {
+    title: "309",
+    artist: "Álvaro Díaz",
+    src: new URL("./music/309(MP3_160K).mp3", import.meta.url).href,
+  }
 ];
 
 function getElement<T extends Element>(selector: string): T {
@@ -50,6 +51,8 @@ const playerTrackNumber = getElement<HTMLSpanElement>("#player-track-number");
 const playerArt = getElement<HTMLDivElement>("#player-art");
 const status = getElement<HTMLParagraphElement>("#player-status");
 const trackList = getElement<HTMLOListElement>("#track-list");
+const openLetterButton = getElement<HTMLButtonElement>("#open-letter");
+const siteContent = getElement<HTMLDivElement>("#site-content");
 let currentTrack = 0;
 
 function setStatus(message: string, isError = false): void {
@@ -262,3 +265,12 @@ audio.volume = Number(volume.value);
 renderTracks();
 selectTrack(0);
 initMemoryReveal();
+
+openLetterButton.addEventListener("click", () => {
+  document.body.classList.remove("letter-closed");
+  document.body.classList.add("letter-open");
+  siteContent.removeAttribute("inert");
+  siteContent.setAttribute("aria-hidden", "false");
+  openLetterButton.setAttribute("aria-expanded", "true");
+  openLetterButton.disabled = true;
+});

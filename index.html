@@ -18,8 +18,14 @@
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./script.ts"></script>
   </head>
-  <body>
+  <body class="letter-closed">
     <div class="sky" aria-hidden="true">
+      <svg class="sky-heart sky-heart-one" viewBox="0 0 100 100">
+        <path d="M50 86C44 80 15 61 15 38 15 24 26 15 38 15c7 0 12 4 12 11 0-7 5-11 12-11 12 0 23 9 23 23 0 23-29 42-35 48Z" />
+      </svg>
+      <svg class="sky-heart sky-heart-two" viewBox="0 0 100 100">
+        <path d="M50 86C44 80 15 61 15 38 15 24 26 15 38 15c7 0 12 4 12 11 0-7 5-11 12-11 12 0 23 9 23 23 0 23-29 42-35 48Z" />
+      </svg>
       <span class="star star-one"></span>
       <span class="star star-two"></span>
       <span class="star star-three"></span>
@@ -28,7 +34,26 @@
       <span class="glow glow-two"></span>
     </div>
 
-    <main class="page">
+    <section class="letter-gate" aria-labelledby="gate-title">
+      <div class="gate-stars" aria-hidden="true">✦ <span>♡</span> ✦</div>
+      <p class="eyebrow">Un detalle hecho para ti</p>
+      <h1 id="gate-title">Tengo algo <em>especial</em><br />que mostrarte</h1>
+      <p class="gate-copy">Preparé este pequeño rincón pensando en ti.</p>
+      <button class="envelope-button" id="open-letter" type="button" aria-label="Abrir la carta para descubrir el contenido" aria-controls="site-content" aria-expanded="false">
+        <span class="envelope" aria-hidden="true">
+          <span class="envelope-letter"><span>Para Jhazmin</span><span>Con cariño ♡</span></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="wax-seal">♡</span>
+        </span>
+        <span class="open-prompt">Abrir mi carta <span aria-hidden="true">↗</span></span>
+      </button>
+      <p class="gate-footnote">Toca el sobre para comenzar</p>
+    </section>
+
+    <div class="site-content" id="site-content" inert aria-hidden="true">
+      <main class="page">
       <header class="intro">
         <p class="eyebrow"><span aria-hidden="true">✦</span> Un rincón para ti</p>
         <h1>Hola, <span>Jhazmin</span><span class="title-heart" aria-hidden="true">♡</span></h1>
@@ -119,9 +144,9 @@
         <span>Un detalle hecho para ti</span>
         <span aria-hidden="true">♡</span>
       </footer>
-    </main>
+      </main>
 
-    <aside class="player" aria-label="Reproductor de música">
+      <aside class="player" aria-label="Reproductor de música">
       <div class="player-inner">
         <div class="player-track">
           <div class="artwork album-art" id="player-art" aria-hidden="true">
@@ -156,6 +181,7 @@
         </div>
       </div>
       <audio id="audio" preload="metadata"></audio>
-    </aside>
+      </aside>
+    </div>
   </body>
 </html>

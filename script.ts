@@ -41,6 +41,8 @@ const previousButton = getElement<HTMLButtonElement>("#previous");
 const nextButton = getElement<HTMLButtonElement>("#next");
 const playButton = getElement<HTMLButtonElement>("#play");
 const playIcon = getElement<HTMLSpanElement>("#play-icon");
+const playerToggle = getElement<HTMLButtonElement>("#player-toggle");
+const playerToggleIcon = getElement<HTMLSpanElement>("#player-toggle span");
 const seek = getElement<HTMLInputElement>("#seek");
 const volume = getElement<HTMLInputElement>("#volume");
 const elapsed = getElement<HTMLSpanElement>("#elapsed");
@@ -53,7 +55,29 @@ const status = getElement<HTMLParagraphElement>("#player-status");
 const trackList = getElement<HTMLOListElement>("#track-list");
 const openLetterButton = getElement<HTMLButtonElement>("#open-letter");
 const siteContent = getElement<HTMLDivElement>("#site-content");
+const flowerBurst = getElement<HTMLDivElement>("#flower-burst");
 let currentTrack = 0;
+
+function createFlowerBurst(): void {
+  flowerBurst.replaceChildren();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flowerCount = reducedMotion ? 12 : 64;
+
+  for (let index = 0; index < flowerCount; index += 1) {
+    const flower = document.createElement("span");
+    flower.className = index % 4 === 0 ? "burst-flower burst-rose" : "burst-flower";
+    flower.textContent = index % 4 === 0 ? "🌹" : index % 3 === 0 ? "✿" : "❀";
+    flower.style.setProperty("--x", `${Math.random() * 100}%`);
+    flower.style.setProperty("--drift", `${-140 + Math.random() * 280}px`);
+    flower.style.setProperty("--spin", `${-180 + Math.random() * 360}deg`);
+    flower.style.setProperty("--size", `${12 + Math.random() * 30}px`);
+    flower.style.setProperty("--delay", `${Math.random() * 750}ms`);
+    flower.style.setProperty("--duration", `${1600 + Math.random() * 950}ms`);
+    flowerBurst.append(flower);
+  }
+
+  flowerBurst.classList.add("is-active");
+}
 
 function setStatus(message: string, isError = false): void {
   status.textContent = message;
@@ -68,6 +92,8 @@ function formatTime(seconds: number): string {
 }
 
 function renderArtwork(element: HTMLDivElement): void {
+  if (element === playerArt) return;
+
   element.replaceChildren();
   const fallback = document.createElement("span");
   fallback.textContent = "♫";
@@ -227,6 +253,17 @@ playButton.addEventListener("click", () => {
   }
 });
 
+playerToggle.addEventListener("click", () => {
+  const isExpanded = playerToggle.getAttribute("aria-expanded") === "true";
+  playerToggle.setAttribute("aria-expanded", String(!isExpanded));
+  playerToggle.setAttribute(
+    "aria-label",
+    isExpanded ? "Expandir reproductor" : "Minimizar reproductor",
+  );
+  playerToggleIcon.textContent = isExpanded ? "+" : "−";
+  document.body.classList.toggle("player-collapsed", isExpanded);
+});
+
 audio.addEventListener("play", () => {
   updatePlaybackButton(true);
   setStatus("Reproduciendo");
@@ -269,8 +306,15 @@ initMemoryReveal();
 openLetterButton.addEventListener("click", () => {
   document.body.classList.remove("letter-closed");
   document.body.classList.add("letter-open");
-  siteContent.removeAttribute("inert");
-  siteContent.setAttribute("aria-hidden", "false");
   openLetterButton.setAttribute("aria-expanded", "true");
   openLetterButton.disabled = true;
+  createFlowerBurst();
+
+  const revealDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 500 : 3400;
+  window.setTimeout(() => {
+    flowerBurst.classList.remove("is-active");
+    flowerBurst.replaceChildren();
+    siteContent.removeAttribute("inert");
+    siteContent.setAttribute("aria-hidden", "false");
+  }, revealDelay);
 });

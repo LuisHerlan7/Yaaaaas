@@ -52,6 +52,8 @@
       <p class="gate-footnote">Toca el sobre para comenzar</p>
     </section>
 
+    <div class="flower-burst" id="flower-burst" aria-hidden="true"></div>
+
     <div class="site-content" id="site-content" inert aria-hidden="true">
       <main class="page">
       <header class="intro">
@@ -150,20 +152,25 @@
       <div class="player-inner">
         <div class="player-track">
           <div class="artwork album-art" id="player-art" aria-hidden="true">
-            <span>♫</span>
+            <img src="./fotos/portada-reproductor.jpg" alt="" />
           </div>
           <div class="player-track-copy">
             <span class="player-label">SONANDO PARA TI · <span id="player-track-number">01 / 04</span></span>
             <span class="player-title" id="player-title"></span>
             <span class="player-artist" id="player-artist"></span>
           </div>
-        </div>
-        <div class="player-controls">
-          <div class="button-row">
-            <button class="control-button skip-button" id="previous" type="button" aria-label="Canción anterior">Ⅱ◀</button>
+          <div class="player-actions">
             <button class="control-button play-button" id="play" type="button" aria-label="Reproducir">
               <span id="play-icon" aria-hidden="true">▶</span>
             </button>
+            <button class="player-toggle" id="player-toggle" type="button" aria-label="Minimizar reproductor" aria-controls="player-controls" aria-expanded="true">
+              <span aria-hidden="true">−</span>
+            </button>
+          </div>
+        </div>
+        <div class="player-controls" id="player-controls">
+          <div class="button-row">
+            <button class="control-button skip-button" id="previous" type="button" aria-label="Canción anterior">Ⅱ◀</button>
             <button class="control-button skip-button" id="next" type="button" aria-label="Siguiente canción">▶Ⅱ</button>
           </div>
           <div class="timeline">
